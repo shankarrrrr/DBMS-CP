@@ -1,0 +1,799 @@
+/* ===================================
+   National Bank of India
+   Banking Management System
+   Conservative & Formal Design
+   =================================== */
+
+/* ===================================
+   1. ROOT VARIABLES - FORMAL THEME
+   =================================== */
+:root {
+    /* Primary Colors - Conservative Blue */
+    --primary-color: #003d82;
+    --primary-dark: #002952;
+    --primary-light: #004a99;
+    
+    /* Neutral Colors */
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --text-muted: #6c757d;
+    
+    /* Background Colors */
+    --bg-body: #89c8cf;
+    --bg-white: #ffffff;
+    --bg-light: #f8f9fa;
+    --bg-dark: #343a40;
+    
+    /* Border Colors */
+    --border-color: #dee2e6;
+    --border-dark: #adb5bd;
+    
+    /* Status Colors - Muted */
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+    
+    /* Shadows - Minimal */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.08);
+    
+    /* Border Radius - Conservative */
+    --border-radius: 4px;
+    
+    /* Typography */
+    --font-family: 'Arial', 'Helvetica', sans-serif;
+    --font-size-base: 14px;
+    --line-height-base: 1.6;
+}
+
+/* ===================================
+   2. GLOBAL STYLES
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--text-primary);
+    background-color: var(--bg-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding: 20px 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 20px; }
+h3 { font-size: 18px; }
+h4 { font-size: 16px; }
+h5 { font-size: 14px; }
+h6 { font-size: 13px; }
+
+p {
+    margin-bottom: 10px;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ===================================
+   3. NAVIGATION BAR - DARK FORMAL
+   =================================== */
+.navbar {
+    background-color: #1a1a1a !important;
+    border-bottom: 4px solid #ff6b35;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand {
+    font-size: 16px;
+    font-weight: 700;
+    color: #d38674 !important;
+    padding: 15px 20px;
+    letter-spacing: 1px;
+    background-color: #003d82;
+}
+
+.navbar-brand:hover {
+    color: #472f2f !important;
+    background-color: #002952;
+}
+
+.navbar-nav .nav-link {
+    color: #8a6868 !important;
+    padding: 15px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: #003d82;
+    color: #ffffff !important;
+}
+
+.navbar-nav .nav-link.active {
+    background-color: #003d82;
+}
+
+.navbar-text {
+    color: #000000 !important;
+    padding: 15px 20px;
+    font-size: 13px;
+    background-color: rgba(0, 61, 130, 0.5);
+    font-weight: 500;
+}
+
+.navbar-toggler {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 8px 12px;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ===================================
+   4. CARDS - MINIMAL DESIGN
+   =================================== */
+.card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid var(--primary-color);
+    padding: 12px 20px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--primary-dark);
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid var(--border-color);
+    padding: 12px 20px;
+}
+
+/* Statistics Cards - Minimal */
+.card.bg-primary {
+    background-color: var(--primary-color) !important;
+    border: none;
+    color: #ffffff;
+}
+
+.card.bg-success {
+    background-color: var(--success-color) !important;
+    border: none;
+    color: #ffffff;
+}
+
+.card.bg-info {
+    background-color: var(--info-color) !important;
+    border: none;
+    color: #ffffff;
+}
+
+.card.bg-warning {
+    background-color: var(--warning-color) !important;
+    border: none;
+    color: #212529;
+}
+
+.card.bg-danger {
+    background-color: var(--danger-color) !important;
+    border: none;
+    color: #ffffff;
+}
+
+.card.bg-primary .card-title,
+.card.bg-success .card-title,
+.card.bg-info .card-title,
+.card.bg-danger .card-title {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card.bg-warning .card-title {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    color: #212529;
+}
+
+.card.bg-primary .card-text,
+.card.bg-success .card-text,
+.card.bg-info .card-text,
+.card.bg-danger .card-text {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.card.bg-warning .card-text {
+    font-size: 28px;
+    font-weight: 700;
+    color: #212529;
+}
+
+/* ===================================
+   5. TABLES - FORMAL DESIGN
+   =================================== */
+.table {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid var(--primary-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 12px 15px;
+    color: var(--primary-dark);
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+    padding: 12px 15px;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #fafafa;
+}
+
+/* ===================================
+   6. BUTTONS - CONSERVATIVE
+   =================================== */
+.btn {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: var(--border-radius);
+    border: 1px solid transparent;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: #ffffff;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    border-color: var(--warning-color);
+    color: #212529;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+}
+
+.btn-info {
+    background-color: var(--info-color);
+    border-color: var(--info-color);
+    color: #ffffff;
+}
+
+.btn-info:hover {
+    background-color: #138496;
+    border-color: #117a8b;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+.btn-outline-primary {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    background-color: transparent;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-lg {
+    padding: 10px 24px;
+    font-size: 14px;
+}
+
+.btn-sm {
+    padding: 6px 16px;
+    font-size: 12px;
+}
+
+/* ===================================
+   7. FORMS - FUNCTIONAL
+   =================================== */
+.form-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 61, 130, 0.15);
+}
+
+.form-text {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ===================================
+   8. ALERTS - MINIMAL
+   =================================== */
+.alert {
+    border-radius: var(--border-radius);
+    padding: 12px 20px;
+    font-size: 14px;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+    color: #721c24;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffc107;
+    color: #856404;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    border-color: #17a2b8;
+    color: #0c5460;
+}
+
+/* ===================================
+   9. BADGES - SIMPLE
+   =================================== */
+.badge {
+    padding: 4px 10px;
+    font-weight: 500;
+    font-size: 11px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* ===================================
+   10. FOOTER - FORMAL
+   =================================== */
+footer {
+    background-color: #f8f9fa;
+    border-top: 3px solid var(--primary-color);
+    padding: 20px 0;
+    margin-top: auto;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px 0;
+    color: var(--text-secondary);
+}
+
+footer strong {
+    color: var(--primary-dark);
+}
+
+footer a {
+    color: var(--text-secondary);
+    margin: 0 10px;
+}
+
+footer a:hover {
+    color: var(--primary-color);
+}
+
+/* ===================================
+   11. UTILITY CLASSES
+   =================================== */
+.text-primary { color: var(--primary-color) !important; }
+.text-success { color: var(--success-color) !important; }
+.text-danger { color: var(--danger-color) !important; }
+.text-warning { color: #856404 !important; }
+.text-info { color: var(--info-color) !important; }
+.text-muted { color: var(--text-muted) !important; }
+
+.bg-light { background-color: var(--bg-light) !important; }
+
+.border { border: 1px solid var(--border-color) !important; }
+.border-top { border-top: 1px solid var(--border-color) !important; }
+.border-bottom { border-bottom: 1px solid var(--border-color) !important; }
+
+.fw-bold { font-weight: 600 !important; }
+.fw-normal { font-weight: 400 !important; }
+
+/* ===================================
+   12. PAGE HEADER - FORMAL
+   =================================== */
+.page-header {
+    background-color: var(--bg-white);
+    border-left: 4px solid var(--primary-color);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.page-header h1,
+.page-header h2 {
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 13px;
+}
+
+/* ===================================
+   13. ACCOUNT INFO - FORMAL
+   =================================== */
+.account-info {
+    background-color: var(--bg-white);
+    border: 2px solid var(--primary-color);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+}
+
+.account-info .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.account-info .value {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-family: 'Courier New', monospace;
+}
+
+.account-info .balance {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--success-color);
+}
+
+/* ===================================
+   14. TRANSACTION BADGES
+   =================================== */
+.transaction-type {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.transaction-type.deposit {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.transaction-type.withdraw {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.transaction-type.transfer {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* ===================================
+   15. LOGIN/REGISTER FORMS
+   =================================== */
+.auth-container {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    max-width: 450px;
+    width: 100%;
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+}
+
+.auth-header {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid #ff6b35;
+}
+
+.auth-header h2 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 20px;
+}
+
+.auth-body {
+    padding: 30px 25px;
+}
+
+.auth-footer {
+    background-color: #f8f9fa;
+    padding: 15px 25px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    font-size: 13px;
+}
+
+/* ===================================
+   16. SECURITY NOTICE
+   =================================== */
+.security-notice {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    font-size: 13px;
+}
+
+.security-notice strong {
+    color: #856404;
+}
+
+/* ===================================
+   17. RESPONSIVE DESIGN
+   =================================== */
+@media (max-width: 767px) {
+    h1 { font-size: 20px; }
+    h2 { font-size: 18px; }
+    h3 { font-size: 16px; }
+    
+    .navbar-brand {
+        font-size: 14px;
+        padding: 12px 15px;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 12px 15px;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .card-body {
+        padding: 15px;
+    }
+    
+    .table {
+        font-size: 12px;
+    }
+    
+    .table td, .table th {
+        padding: 8px 10px;
+    }
+    
+    .account-info .balance {
+        font-size: 24px;
+    }
+    
+    .auth-body {
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 991px) {
+    .navbar-nav {
+        background-color: rgba(0, 0, 0, 0.1);
+        margin-top: 10px;
+        border-radius: var(--border-radius);
+    }
+}
+
+/* ===================================
+   18. PRINT STYLES
+   =================================== */
+@media print {
+    .navbar,
+    .btn,
+    footer {
+        display: none !important;
+    }
+    
+    body {
+        background-color: #ffffff;
+    }
+    
+    .card {
+        border: 1px solid #000000;
+        box-shadow: none;
+    }
+}
+
+/* ===================================
+   19. ACCESSIBILITY
+   =================================== */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* ===================================
+   20. ADDITIONAL FORMAL ELEMENTS
+   =================================== */
+.info-box {
+    background-color: #f8f9fa;
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+}
+
+.info-box h5 {
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+}
+
+.info-box p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.amount-display {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+.amount-positive {
+    color: var(--success-color);
+}
+
+.amount-negative {
+    color: var(--danger-color);
+}
+
+hr {
+    border-top: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 0.25rem !important; }
+.mb-2 { margin-bottom: 0.5rem !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+.mb-4 { margin-bottom: 1.5rem !important; }
+.mb-5 { margin-bottom: 3rem !important; }
+
+.mt-0 { margin-top: 0 !important; }
+.mt-1 { margin-top: 0.25rem !important; }
+.mt-2 { margin-top: 0.5rem !important; }
+.mt-3 { margin-top: 1rem !important; }
+.mt-4 { margin-top: 1.5rem !important; }
+.mt-5 { margin-top: 3rem !important; }
+
+.p-0 { padding: 0 !important; }
+.p-1 { padding: 0.25rem !important; }
+.p-2 { padding: 0.5rem !important; }
+.p-3 { padding: 1rem !important; }
+.p-4 { padding: 1.5rem !important; }
+.p-5 { padding: 3rem !important; }

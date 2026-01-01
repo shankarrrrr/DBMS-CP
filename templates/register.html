@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Bank Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Register New Account</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/register" novalidate>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               minlength="2" maxlength="100" required
+                               placeholder="Enter your full name">
+                        <div class="invalid-feedback">
+                            Please enter your full name (2-100 characters).
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" 
+                               maxlength="100" required
+                               pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                               placeholder="example@email.com">
+                        <div class="invalid-feedback">
+                            Please enter a valid email address.
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone" name="phone" 
+                               pattern="[\+]?[\d\s\-\(\)]{10,15}" required
+                               placeholder="1234567890">
+                        <div class="invalid-feedback">
+                            Please enter a valid phone number (10-15 digits).
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" 
+                               minlength="8" maxlength="128" required
+                               placeholder="Enter password">
+                        <div class="form-text">Password must be at least 8 characters long.</div>
+                        <div class="invalid-feedback">
+                            Password must be between 8 and 128 characters.
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="initial_deposit" class="form-label">Initial Deposit Amount</label>
+                        <input type="number" class="form-control" id="initial_deposit" name="initial_deposit" 
+                               step="0.01" min="0" max="1000000" required
+                               placeholder="0.00">
+                        <div class="form-text">Enter the amount you want to deposit initially (max $1,000,000).</div>
+                        <div class="invalid-feedback">
+                            Please enter a valid amount between $0 and $1,000,000.
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <p class="mb-0">Already have an account? <a href="/login">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Client-side form validation
+(function() {
+    'use strict';
+    
+    const form = document.querySelector('form');
+    
+    form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        
+        form.classList.add('was-validated');
+    }, false);
+})();
+</script>
+{% endblock %}
